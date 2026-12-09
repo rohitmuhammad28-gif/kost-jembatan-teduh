@@ -451,9 +451,10 @@ const CONFIG = {
 const rupiah = n => "Rp" + n.toLocaleString("id-ID");
 const $ = s => document.querySelector(s);
 
-/* Tautan WhatsApp dengan pesan otomatis */
-function linkWA() {
-  const pesan = `Halo, saya tertarik dengan kamar kost ${CONFIG.nama}. Apakah masih ada kamar kosong, dan bisakah saya survei dulu?`;
+/* Tautan WhatsApp dengan pesan otomatis.
+   Tanpa isi: pakai pesan umum. Dengan isi (pesanKhusus): pakai pesan itu. */
+function linkWA(pesanKhusus) {
+  const pesan = pesanKhusus || `Halo, saya tertarik dengan kamar kost ${CONFIG.nama}. Apakah masih ada kamar kosong, dan bisakah saya survei dulu?`;
   return `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(pesan)}`;
 }
 /* Semua tombol kontak diarahkan ke WhatsApp */
@@ -486,6 +487,8 @@ function gambarKartu(bulan) {
   $("#gridHarga").innerHTML = CONFIG.tipe.map(t => {
     const n = t.fasilitas.length, mulai = t.tambahan ? n - t.tambahan : n;
     const li = t.fasilitas.map((f, i) => `<li class="${i >= mulai ? "tambahan" : ""}">${f}</li>`).join("");
+    /* Pesan otomatis khusus tombol "Pesan Kamar", menyebut tipe kamar yang dipilih */
+    const pesanKamar = `Halo, saya mau pesan kamar di ${CONFIG.nama}: ${t.id} (${rupiah(t.harga)}/bulan). Apakah masih tersedia?`;
     return `<article class="kartu reveal tampil ${t.populer ? "populer" : ""}">
       ${t.populer ? '<span class="label">Paling Diminati</span>' : ""}
       <h3>${t.id}</h3>
@@ -493,7 +496,7 @@ function gambarKartu(bulan) {
       <div class="harga">${rupiah(t.harga)}<small> /bulan</small></div>
       <div class="estimasi" aria-live="polite">${estimasi(t.harga, bulan)}</div>
       <ul>${li}</ul>
-      <a class="btn ${t.populer ? "btn-oranye" : "btn-hijau"}" href="${linkWA()}" target="_blank" rel="noopener">Pesan Kamar</a>
+      <a class="btn ${t.populer ? "btn-oranye" : "btn-hijau"}" href="${linkWA(pesanKamar)}" target="_blank" rel="noopener">Pesan Kamar</a>
     </article>`;
   }).join("");
 }
