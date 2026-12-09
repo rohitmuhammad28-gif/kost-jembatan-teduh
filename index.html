@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(15,42,35,.95);backdrop-f
 /* Hero: foto lorong + overlay gradasi hijau. Jika foto belum ada, tampil gradasi saja */
 .hero{padding:0;color:#fff;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;align-items:center;background:
   linear-gradient(180deg,rgba(15,42,35,.82) 0%,rgba(22,52,44,.9) 100%),
-  url('foto/foto-lorong.jpg') center/cover no-repeat, var(--hijau-dalam)}
+  url('foto-lorong.jpg') center/cover no-repeat, var(--hijau-dalam)}
 .hero .wrap{padding:110px 0 130px;text-align:center}
 .badge{display:inline-block;border:1px solid var(--emas);color:var(--emas-terang);background:rgba(15,42,35,.4);padding:10px 24px;border-radius:2px;margin-bottom:34px;font:600 .75rem 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .hero h1{color:#fff;font-size:clamp(2.6rem,8vw,5.4rem);margin-inline:auto}
@@ -433,16 +433,16 @@ const CONFIG = {
 
   /* ===================================================================
      FOTO GALERI
-     Cara menambah foto: taruh file di folder "foto/", lalu tambah
+     Cara menambah foto: taruh file di tempat yang sama dengan index.html, lalu tambah
      satu baris di bawah ini. Foto yang belum ada akan tampil sebagai
      kotak kosong bertuliskan "Foto segera hadir".
      =================================================================== */
   foto: [
-    { src: "foto/foto-lorong.jpg", alt: "Lorong kost Jembatan Teduh dengan area jemur di ujung lorong", caption: "Lorong kost" },
-    { src: "foto/foto-kamar.jpg",  alt: "Isi kamar kost berlantai keramik putih dengan lemari dan kipas langit-langit", caption: "Isi kamar" },
-    { src: "foto/foto-musola.jpg", alt: "Musola kost dengan dinding keramik putih, sajadah, dan rak kitab", caption: "Musola" }
+    { src: "foto-lorong.jpg", alt: "Lorong kost Jembatan Teduh dengan area jemur di ujung lorong", caption: "Lorong kost" },
+    { src: "foto-kamar.jpg",  alt: "Isi kamar kost berlantai keramik putih dengan lemari dan kipas langit-langit", caption: "Isi kamar" },
+    { src: "foto-musola.jpg", alt: "Musola kost dengan dinding keramik putih, sajadah, dan rak kitab", caption: "Musola" }
     // Contoh menambah foto baru (hapus tanda // di depan baris, lalu sesuaikan):
-    // { src: "foto/foto-kamar-2.jpg", alt: "Sudut lain kamar kost", caption: "Sudut kamar" },
+    // { src: "foto-kamar-2.jpg", alt: "Sudut lain kamar kost", caption: "Sudut kamar" },
   ]
 };
 
