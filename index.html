@@ -291,7 +291,20 @@ footer strong{color:var(--emas-terang)}
   <section id="galeri" class="bg-muda">
     <div class="wrap">
       <div class="judul reveal" data-eb="Galeri"><h2>Galeri</h2><p>Klik foto untuk memperbesar.</p></div>
-      <div class="galeri" id="galeriGrid"></div>
+      <div class="galeri" id="galeriGrid">
+        <button class="foto reveal" type="button" data-i="0" aria-label="Perbesar foto: Lorong kost">
+          <img src="foto-lorong.jpg" alt="Lorong kost Jembatan Teduh dengan area jemur di ujung lorong" loading="lazy">
+          <figcaption>Lorong kost</figcaption>
+        </button>
+        <button class="foto reveal" type="button" data-i="1" aria-label="Perbesar foto: Isi kamar">
+          <img src="foto-kamar.jpg" alt="Isi kamar kost berlantai keramik putih dengan lemari dan kipas langit-langit" loading="lazy">
+          <figcaption>Isi kamar</figcaption>
+        </button>
+        <button class="foto reveal" type="button" data-i="2" aria-label="Perbesar foto: Musola">
+          <img src="foto-musola.jpg" alt="Musola kost dengan dinding keramik putih, sajadah, dan rak kitab" loading="lazy">
+          <figcaption>Musola</figcaption>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -535,7 +548,7 @@ $("#footAlamat").textContent = CONFIG.alamat;
 /* Galeri + placeholder bila foto belum ada */
 const kosong = "data:image/svg+xml;utf8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#E3EFEA"/><text x="200" y="155" font-family="sans-serif" font-size="20" fill="#2F6F5E" text-anchor="middle">Foto segera hadir</text></svg>`);
-$("#galeriGrid").innerHTML = CONFIG.foto.map((f, i) =>
+if (!$("#galeriGrid").children.length) $("#galeriGrid").innerHTML = CONFIG.foto.map((f, i) =>
   `<button class="foto reveal" type="button" data-i="${i}" aria-label="Perbesar foto: ${f.caption}">
      <img src="${f.src}" alt="${f.alt}" loading="lazy" onerror="this.onerror=null;this.src='${kosong}'">
      <figcaption>${f.caption}</figcaption></button>`).join("");
